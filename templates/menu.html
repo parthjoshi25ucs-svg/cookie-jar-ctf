@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Menu - Grandma's Bakery{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Our Cookie Menu</h1>
+    <p>Handcrafted daily with premium ingredients</p>
+</div>
+
+<section class="menu-section">
+    <div class="container">
+        <div class="cookie-grid">
+            {% for cookie in cookies %}
+            <div class="cookie-card" data-index="{{ loop.index0 }}">
+                <div class="cookie-icon">
+                    <svg width="120" height="120" viewBox="0 0 120 120" class="menu-cookie-svg">
+                        <circle cx="60" cy="60" r="50" fill="#D2691E" stroke="#8B4513" stroke-width="3"/>
+                        <circle cx="40" cy="45" r="6" fill="#8B4513"/>
+                        <circle cx="70" cy="42" r="6" fill="#8B4513"/>
+                        <circle cx="55" cy="65" r="6" fill="#8B4513"/>
+                        <circle cx="45" cy="80" r="6" fill="#8B4513"/>
+                        <circle cx="75" cy="75" r="6" fill="#8B4513"/>
+                    </svg>
+                </div>
+                <h3 class="cookie-name">
+                    {{ cookie.name }}
+                    {% if cookie.signature %}
+                    <span class="signature-badge">★ Signature</span>
+                    {% endif %}
+                </h3>
+                <p class="cookie-description">{{ cookie.description }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Check if GSAP loaded and respect motion preferences
+if (typeof gsap !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    gsap.registerPlugin(ScrollTrigger);
+    
+    // Page header animation
+    gsap.from('.page-header h1', {
+        duration: 0.8,
+        y: 50,
+        opacity: 0,
+        ease: 'power3.out'
+    });
+    
+    gsap.from('.page-header p', {
+        duration: 0.8,
+        y: 30,
+        opacity: 0,
+        delay: 0.3,
+        ease: 'power2.out'
+    });
+    
+    // Cookie cards reveal on scroll with stagger
+    gsap.from('.cookie-card', {
+        scrollTrigger: {
+            trigger: '.cookie-grid',
+            start: 'top 80%',
+            toggleActions: 'play none none none'
+        },
+        y: 60,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: 'power2.out'
+    });
+    
+    // Cookie rotation on hover
+    document.querySelectorAll('.cookie-card').forEach(card => {
+        const svg = card.querySelector('.menu-cookie-svg');
+        
+        card.addEventListener('mouseenter', () => {
+            gsap.to(svg, {
+                rotation: 360,
+                duration: 0.6,
+                ease: 'back.out(1.7)'
+            });
+        });
+        
+        card.addEventListener('mouseleave', () => {
+            gsap.to(svg, {
+                rotation: 0,
+                duration: 0.4,
+                ease: 'power2.out'
+            });
+        });
+    });
+}
+</script>
+{% endblock %}

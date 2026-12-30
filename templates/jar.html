@@ -1,0 +1,477 @@
+{% extends "base.html" %}
+
+{% block title %}Cookie Jar - Grandma's Bakery{% endblock %}
+
+{% block content %}
+<div class="jar-page">
+    <div class="container">
+        {% if unlocked %}
+        <div class="jar-unlocked">
+            <h1>The Cookie Jar is Open!</h1>
+            
+            <!-- Sparkles effect -->
+            <div class="sparkles-container">
+                <div class="sparkle sparkle-1">✨</div>
+                <div class="sparkle sparkle-2">⭐</div>
+                <div class="sparkle sparkle-3">✨</div>
+                <div class="sparkle sparkle-4">⭐</div>
+                <div class="sparkle sparkle-5">✨</div>
+                <div class="sparkle sparkle-6">⭐</div>
+            </div>
+            
+            <div class="jar-container unlocked-jar">
+                <svg width="300" height="400" viewBox="0 0 300 400" class="jar-svg">
+                    <!-- Lid (flying off) -->
+                    <g class="jar-lid-flying">
+                        <ellipse cx="150" cy="60" rx="90" ry="20" fill="#8B4513" stroke="#654321" stroke-width="3"/>
+                        <rect x="130" y="50" width="40" height="20" rx="5" fill="#A0522D"/>
+                    </g>
+                    
+                    <!-- Jar body -->
+                    <ellipse cx="150" cy="120" rx="100" ry="25" fill="#E8F4F8" opacity="0.3"/>
+                    <rect x="50" y="120" width="200" height="220" fill="#E8F4F8" opacity="0.6" stroke="#B0C4DE" stroke-width="3"/>
+                    <ellipse cx="150" cy="340" rx="100" ry="25" fill="#E8F4F8" opacity="0.8" stroke="#B0C4DE" stroke-width="3"/>
+                    
+                    <!-- Label -->
+                    <rect x="80" y="200" width="140" height="60" fill="#FFF8DC" stroke="#D2691E" stroke-width="2" rx="5"/>
+                    <text x="150" y="225" font-family="Pacifico, cursive" font-size="16" fill="#8B4513" text-anchor="middle">Grandma's</text>
+                    <text x="150" y="245" font-family="Pacifico, cursive" font-size="14" fill="#8B4513" text-anchor="middle">Secret Recipe</text>
+                </svg>
+                
+                <!-- Particle burst -->
+                <div class="particles">
+                    <div class="particle crumb"></div>
+                    <div class="particle crumb"></div>
+                    <div class="particle crumb"></div>
+                    <div class="particle crumb"></div>
+                    <div class="particle crumb"></div>
+                    <div class="particle sprinkle"></div>
+                    <div class="particle sprinkle"></div>
+                    <div class="particle sprinkle"></div>
+                    <div class="particle sprinkle"></div>
+                    <div class="particle sprinkle"></div>
+                    <div class="particle sprinkle"></div>
+                    <div class="particle sprinkle"></div>
+                </div>
+            </div>
+            
+            <div class="flag-reveal">
+                <div class="recipe-card">
+                    <h2>Secret Recipe Unlocked!</h2>
+                    <div class="flag-text" id="flagText"></div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="jar-locked">
+            <h1>The Cookie Jar</h1>
+            <p class="jar-message">Only the head_baker may open the jar.</p>
+            
+            <!-- Falling cookies animation -->
+            <div class="falling-cookies-container">
+                <div class="falling-cookie cookie-fall-1">
+                    <svg width="40" height="40" viewBox="0 0 40 40">
+                        <circle cx="20" cy="20" r="18" fill="#D2691E" stroke="#8B4513" stroke-width="2"/>
+                        <circle cx="13" cy="15" r="3" fill="#8B4513"/>
+                        <circle cx="25" cy="14" r="3" fill="#8B4513"/>
+                        <circle cx="20" cy="23" r="3" fill="#8B4513"/>
+                    </svg>
+                </div>
+                <div class="falling-cookie cookie-fall-2">
+                    <svg width="40" height="40" viewBox="0 0 40 40">
+                        <circle cx="20" cy="20" r="18" fill="#DEB887" stroke="#CD853F" stroke-width="2"/>
+                        <circle cx="15" cy="16" r="2" fill="#CD853F"/>
+                        <circle cx="23" cy="17" r="2" fill="#CD853F"/>
+                        <circle cx="18" cy="24" r="2" fill="#CD853F"/>
+                    </svg>
+                </div>
+                <div class="falling-cookie cookie-fall-3">
+                    <svg width="40" height="40" viewBox="0 0 40 40">
+                        <circle cx="20" cy="20" r="18" fill="#F4A460" stroke="#D2691E" stroke-width="2"/>
+                        <circle cx="14" cy="18" r="3" fill="#8B4513"/>
+                        <circle cx="24" cy="16" r="3" fill="#8B4513"/>
+                        <circle cx="19" cy="25" r="3" fill="#8B4513"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <div class="jar-3d-container">
+                <div class="jar-3d locked-jar-3d">
+                    <!-- Lid with 3D effect -->
+                    <div class="jar-lid-3d">
+                        <div class="lid-top"></div>
+                        <div class="lid-handle"></div>
+                    </div>
+                    
+                    <!-- Glass jar body with 3D depth -->
+                    <div class="jar-glass">
+                        <div class="jar-shine"></div>
+                        <div class="jar-reflection"></div>
+                        
+                        <!-- Cookies inside jar -->
+                        <div class="cookies-inside">
+                            <div class="inside-cookie cookie-1-inside"></div>
+                            <div class="inside-cookie cookie-2-inside"></div>
+                            <div class="inside-cookie cookie-3-inside"></div>
+                        </div>
+                        
+                        <!-- Label on jar -->
+                        <div class="jar-label">
+                            <div class="label-text">
+                                <div class="label-title">Grandma's</div>
+                                <div class="label-subtitle">Secret Recipe</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Jar base -->
+                    <div class="jar-base"></div>
+                    
+                    <!-- 3D Padlock -->
+                    <div class="padlock-3d">
+                        <div class="padlock-shackle"></div>
+                        <div class="padlock-body">
+                            <div class="padlock-shine"></div>
+                            <div class="padlock-keyhole"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Shadow -->
+                    <div class="jar-shadow"></div>
+                </div>
+            </div>
+            
+            <p class="hint-text">Perhaps there's a way to become the head baker...</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const unlocked = {{ 'true' if unlocked else 'false' }};
+{% if unlocked %}
+const flag = "{{ flag }}";
+{% endif %}
+
+// Check if GSAP loaded and respect motion preferences
+if (typeof gsap !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    
+    if (unlocked) {
+        // Unlocked jar animations
+        
+        // Title with celebration
+        gsap.from('.jar-unlocked h1', {
+            scale: 0,
+            rotation: -180,
+            duration: 1,
+            ease: 'back.out(2)',
+            opacity: 0
+        });
+        
+        // Sparkles animation
+        gsap.utils.toArray('.sparkle').forEach((sparkle, i) => {
+            const angle = (i / 6) * Math.PI * 2;
+            const distance = 200;
+            
+            gsap.fromTo(sparkle,
+                {
+                    x: 0,
+                    y: 0,
+                    opacity: 0,
+                    scale: 0
+                },
+                {
+                    x: Math.cos(angle) * distance,
+                    y: Math.sin(angle) * distance,
+                    opacity: 1,
+                    scale: 2,
+                    duration: 1.5,
+                    delay: 0.3 + i * 0.1,
+                    ease: 'power2.out',
+                    onComplete: function() {
+                        // Sparkle twinkle
+                        gsap.to(sparkle, {
+                            scale: 2.5,
+                            opacity: 0.5,
+                            duration: 0.5,
+                            repeat: -1,
+                            yoyo: true,
+                            ease: 'sine.inOut'
+                        });
+                    }
+                }
+            );
+        });
+        
+        // Lid flies off with spin
+        gsap.to('.jar-lid-flying', {
+            y: -250,
+            x: 80,
+            rotation: 540,
+            duration: 1.5,
+            ease: 'power3.out',
+            delay: 0.5
+        });
+        
+        // Jar shakes from impact
+        gsap.to('.unlocked-jar', {
+            x: 5,
+            duration: 0.1,
+            repeat: 5,
+            yoyo: true,
+            delay: 0.5,
+            ease: 'power1.inOut'
+        });
+        
+        // Enhanced particle burst with more particles
+        gsap.utils.toArray('.particle').forEach((particle, i) => {
+            const angle = (i / 12) * Math.PI * 2;
+            const distance = 180 + Math.random() * 70;
+            const duration = 1.8 + Math.random() * 0.4;
+            
+            gsap.fromTo(particle,
+                {
+                    scale: 0,
+                    opacity: 0
+                },
+                {
+                    x: Math.cos(angle) * distance,
+                    y: Math.sin(angle) * distance - 150,
+                    rotation: Math.random() * 720,
+                    opacity: 1,
+                    scale: 1.5,
+                    duration: duration,
+                    delay: 0.8,
+                    ease: 'power2.out',
+                    onComplete: function() {
+                        gsap.to(particle, {
+                            opacity: 0,
+                            scale: 0,
+                            duration: 0.4
+                        });
+                    }
+                }
+            );
+        });
+        
+        // Recipe card reveal with bounce
+        gsap.from('.recipe-card', {
+            scale: 0,
+            rotation: -20,
+            opacity: 0,
+            duration: 1,
+            delay: 1.8,
+            ease: 'elastic.out(1, 0.5)'
+        });
+        
+        // Recipe card floating
+        gsap.to('.recipe-card', {
+            y: -10,
+            duration: 2,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+            delay: 2.8
+        });
+        
+        // Type out the flag with sound effect feel
+        const flagElement = document.getElementById('flagText');
+        const flagText = flag;
+        let charIndex = 0;
+        
+        setTimeout(() => {
+            const typeInterval = setInterval(() => {
+                if (charIndex < flagText.length) {
+                    flagElement.textContent += flagText[charIndex];
+                    
+                    // Pulse effect on each character
+                    gsap.fromTo(flagElement,
+                        { scale: 1.1 },
+                        { scale: 1, duration: 0.1 }
+                    );
+                    
+                    charIndex++;
+                } else {
+                    clearInterval(typeInterval);
+                    
+                    // Final celebration pulse
+                    gsap.to(flagElement, {
+                        scale: 1.1,
+                        duration: 0.5,
+                        repeat: 3,
+                        yoyo: true,
+                        ease: 'power2.inOut'
+                    });
+                }
+            }, 80);
+        }, 2800);
+        
+    } else {
+        // Locked 3D jar animations
+        
+        // Page header with bounce
+        gsap.from('.jar-locked h1', {
+            duration: 1,
+            y: 50,
+            opacity: 0,
+            ease: 'back.out(1.7)'
+        });
+        
+        gsap.from('.jar-message', {
+            duration: 0.8,
+            y: 30,
+            opacity: 0,
+            delay: 0.3,
+            ease: 'power2.out'
+        });
+        
+        // 3D Jar entrance
+        gsap.from('.jar-3d', {
+            duration: 1.5,
+            scale: 0,
+            rotationY: -180,
+            opacity: 0,
+            ease: 'back.out(1.5)',
+            delay: 0.5
+        });
+        
+        // Falling cookies animation - cookies drop into 3D jar
+        function animateFallingCookie(cookieElement, delay) {
+            gsap.fromTo(cookieElement, 
+                {
+                    y: -150,
+                    x: (Math.random() - 0.5) * 100,
+                    opacity: 0,
+                    rotation: 0,
+                    scale: 0.3
+                },
+                {
+                    y: 400,
+                    opacity: 1,
+                    rotation: 720,
+                    scale: 1,
+                    duration: 3,
+                    delay: delay,
+                    ease: 'power2.in',
+                    onComplete: function() {
+                        // Cookie disappears with splash effect
+                        gsap.to(cookieElement, {
+                            scale: 0,
+                            opacity: 0,
+                            duration: 0.4,
+                            ease: 'power2.out'
+                        });
+                        
+                        // Make cookies inside jar bounce
+                        gsap.to('.inside-cookie', {
+                            y: -15,
+                            duration: 0.2,
+                            yoyo: true,
+                            repeat: 1,
+                            ease: 'power2.out'
+                        });
+                        
+                        // Loop
+                        setTimeout(() => {
+                            animateFallingCookie(cookieElement, 0);
+                        }, 2500);
+                    }
+                }
+            );
+        }
+        
+        // Start falling cookie animations
+        const fallingCookies = document.querySelectorAll('.falling-cookie');
+        fallingCookies.forEach((cookie, index) => {
+            animateFallingCookie(cookie, index * 1.5);
+        });
+        
+        // 3D Jar rotation on mouse move
+        const jar3D = document.querySelector('.jar-3d');
+        if (jar3D) {
+            document.addEventListener('mousemove', (e) => {
+                const x = (e.clientX / window.innerWidth - 0.5) * 20;
+                const y = (e.clientY / window.innerHeight - 0.5) * 20;
+                
+                gsap.to(jar3D, {
+                    rotationY: x,
+                    rotationX: -y,
+                    duration: 1,
+                    ease: 'power2.out'
+                });
+            });
+        }
+        
+        // Lid subtle lift animation
+        gsap.to('.jar-lid-3d', {
+            y: -8,
+            duration: 2,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut'
+        });
+        
+        // Glass shine sweep
+        gsap.to('.jar-shine', {
+            left: '120%',
+            duration: 5,
+            repeat: -1,
+            ease: 'none'
+        });
+        
+        // Padlock dramatic sway
+        gsap.to('.padlock-3d', {
+            rotation: 10,
+            transformOrigin: 'center top',
+            duration: 2,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut'
+        });
+        
+        // Padlock glow pulse
+        gsap.to('.padlock-body', {
+            boxShadow: '0 5px 20px rgba(0,0,0,0.4), 0 0 30px rgba(255,215,0,0.8)',
+            duration: 1.5,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut'
+        });
+        
+        // Cookies inside jar random movement
+        gsap.utils.toArray('.inside-cookie').forEach((cookie, i) => {
+            gsap.to(cookie, {
+                y: -5 - (i * 2),
+                rotation: (Math.random() - 0.5) * 20,
+                duration: 2 + (i * 0.5),
+                repeat: -1,
+                yoyo: true,
+                ease: 'sine.inOut',
+                delay: i * 0.3
+            });
+        });
+        
+        // Hint text with 3D effect
+        gsap.from('.hint-text', {
+            opacity: 0,
+            scale: 0.8,
+            z: -100,
+            duration: 1,
+            delay: 1.5,
+            ease: 'back.out(1.7)'
+        });
+        
+        gsap.to('.hint-text', {
+            scale: 1.08,
+            duration: 2,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+            delay: 2.5
+        });
+    }
+}
+</script>
+{% endblock %}

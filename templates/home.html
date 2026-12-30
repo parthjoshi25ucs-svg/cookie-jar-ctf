@@ -1,0 +1,337 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Grandma's Bakery{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <div class="hero-content">
+        <h1 class="hero-title">
+            <span class="title-line">Welcome to</span>
+            <span class="title-line">Grandma's Bakery</span>
+        </h1>
+        <p class="hero-subtitle">Baking with love since 1987</p>
+        <div class="hero-buttons">
+            <a href="/menu" class="btn btn-primary">View Our Menu</a>
+            <a href="/jar" class="btn btn-secondary">Peek in the Jar</a>
+        </div>
+    </div>
+    
+    <div class="floating-cookies">
+        <div class="cookie-float cookie-1">
+            <svg width="80" height="80" viewBox="0 0 80 80" class="cookie-svg">
+                <circle cx="40" cy="40" r="35" fill="#D2691E" stroke="#8B4513" stroke-width="2"/>
+                <circle cx="25" cy="30" r="4" fill="#8B4513"/>
+                <circle cx="50" cy="28" r="4" fill="#8B4513"/>
+                <circle cx="40" cy="45" r="4" fill="#8B4513"/>
+                <circle cx="28" cy="52" r="4" fill="#8B4513"/>
+                <circle cx="55" cy="50" r="4" fill="#8B4513"/>
+            </svg>
+        </div>
+        <div class="cookie-float cookie-2">
+            <svg width="80" height="80" viewBox="0 0 80 80" class="cookie-svg">
+                <circle cx="40" cy="40" r="35" fill="#DEB887" stroke="#CD853F" stroke-width="2"/>
+                <circle cx="30" cy="32" r="3" fill="#CD853F"/>
+                <circle cx="45" cy="35" r="3" fill="#CD853F"/>
+                <circle cx="35" cy="48" r="3" fill="#CD853F"/>
+                <circle cx="52" cy="45" r="3" fill="#CD853F"/>
+            </svg>
+        </div>
+        <div class="cookie-float cookie-3">
+            <svg width="80" height="80" viewBox="0 0 80 80" class="cookie-svg">
+                <circle cx="40" cy="40" r="35" fill="#F4A460" stroke="#D2691E" stroke-width="2"/>
+                <circle cx="27" cy="35" r="4" fill="#8B4513"/>
+                <circle cx="48" cy="32" r="4" fill="#8B4513"/>
+                <circle cx="38" cy="50" r="4" fill="#8B4513"/>
+                <circle cx="55" cy="48" r="4" fill="#8B4513"/>
+            </svg>
+        </div>
+    </div>
+
+    <div class="oven-steam">
+        <svg width="300" height="200" viewBox="0 0 300 200" class="steam-svg">
+            <path class="steam-path steam-1" d="M 50 150 Q 50 100, 50 50" stroke="#E8E8E8" stroke-width="3" fill="none" opacity="0.6"/>
+            <path class="steam-path steam-2" d="M 100 150 Q 100 100, 100 50" stroke="#E8E8E8" stroke-width="3" fill="none" opacity="0.5"/>
+            <path class="steam-path steam-3" d="M 150 150 Q 150 100, 150 50" stroke="#E8E8E8" stroke-width="3" fill="none" opacity="0.6"/>
+        </svg>
+    </div>
+    
+    <!-- 3D Animated Grandma Figure -->
+    <div class="grandma-container">
+        <div class="grandma-3d">
+            <!-- Grandma's head -->
+            <div class="grandma-head">
+                <div class="hair-bun"></div>
+                <div class="face">
+                    <div class="eye eye-left">
+                        <div class="eyeball"></div>
+                    </div>
+                    <div class="eye eye-right">
+                        <div class="eyeball"></div>
+                    </div>
+                    <div class="nose"></div>
+                    <div class="mouth"></div>
+                    <div class="cheek cheek-left"></div>
+                    <div class="cheek cheek-right"></div>
+                </div>
+                <div class="glasses">
+                    <div class="glass-left"></div>
+                    <div class="glass-right"></div>
+                    <div class="glass-bridge"></div>
+                </div>
+            </div>
+            
+            <!-- Grandma's body -->
+            <div class="grandma-body">
+                <div class="apron">
+                    <div class="apron-pattern"></div>
+                </div>
+                <div class="dress"></div>
+            </div>
+            
+            <!-- Arms with rolling pin -->
+            <div class="arm arm-left">
+                <div class="hand hand-left">
+                    <div class="rolling-pin">
+                        <div class="pin-handle pin-left"></div>
+                        <div class="pin-roller"></div>
+                        <div class="pin-handle pin-right"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="arm arm-right">
+                <div class="hand hand-right"></div>
+            </div>
+            
+            <!-- Cookie tray -->
+            <div class="cookie-tray">
+                <div class="tray-cookie tray-cookie-1"></div>
+                <div class="tray-cookie tray-cookie-2"></div>
+                <div class="tray-cookie tray-cookie-3"></div>
+            </div>
+            
+            <!-- Sparkles around grandma -->
+            <div class="grandma-sparkle sparkle-1">✨</div>
+            <div class="grandma-sparkle sparkle-2">⭐</div>
+            <div class="grandma-sparkle sparkle-3">✨</div>
+        </div>
+    </div>
+</div>
+
+<section class="about-section">
+    <div class="container">
+        <h2>Our Story</h2>
+        <p>For over three decades, Grandma's Bakery has been serving the community with fresh-baked cookies made from secret family recipes. Each batch is crafted with premium ingredients and a whole lot of love.</p>
+        <p>Our signature Snickerdoodle has won hearts since day one. Come taste the tradition!</p>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Check if GSAP loaded and respect motion preferences
+if (typeof gsap !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    gsap.registerPlugin(ScrollTrigger);
+    
+    // Hero title animation - staggered entrance
+    gsap.from('.title-line', {
+        duration: 1,
+        y: 100,
+        opacity: 0,
+        stagger: 0.2,
+        ease: 'power3.out'
+    });
+    
+    gsap.from('.hero-subtitle', {
+        duration: 0.8,
+        y: 30,
+        opacity: 0,
+        delay: 0.6,
+        ease: 'power2.out'
+    });
+    
+    gsap.from('.hero-buttons', {
+        duration: 0.8,
+        y: 30,
+        opacity: 0,
+        delay: 0.9,
+        ease: 'power2.out'
+    });
+    
+    // Floating cookies with gentle parallax
+    gsap.to('.cookie-1', {
+        y: -30,
+        x: 20,
+        rotation: 360,
+        duration: 8,
+        repeat: -1,
+        ease: 'none'
+    });
+    
+    gsap.to('.cookie-2', {
+        y: -40,
+        x: -15,
+        rotation: -360,
+        duration: 10,
+        repeat: -1,
+        ease: 'none'
+    });
+    
+    gsap.to('.cookie-3', {
+        y: -35,
+        x: 10,
+        rotation: 360,
+        duration: 9,
+        repeat: -1,
+        ease: 'none'
+    });
+    
+    // Add hover effect to cookies
+    document.querySelectorAll('.cookie-float').forEach(cookie => {
+        cookie.addEventListener('mouseenter', () => {
+            gsap.to(cookie, {
+                scale: 1.3,
+                rotation: '+=360',
+                duration: 0.6,
+                ease: 'back.out(2)'
+            });
+        });
+        
+        cookie.addEventListener('mouseleave', () => {
+            gsap.to(cookie, {
+                scale: 1,
+                duration: 0.4,
+                ease: 'power2.out'
+            });
+        });
+    });
+    
+    // Steam rising animation
+    gsap.to('.steam-1', {
+        y: -20,
+        opacity: 0,
+        duration: 2,
+        repeat: -1,
+        ease: 'power1.out'
+    });
+    
+    gsap.to('.steam-2', {
+        y: -25,
+        opacity: 0,
+        duration: 2.3,
+        repeat: -1,
+        ease: 'power1.out',
+        delay: 0.3
+    });
+    
+    gsap.to('.steam-3', {
+        y: -20,
+        opacity: 0,
+        duration: 2.1,
+        repeat: -1,
+        ease: 'power1.out',
+        delay: 0.6
+    });
+    
+    // About section scroll reveal
+    gsap.from('.about-section', {
+        scrollTrigger: {
+            trigger: '.about-section',
+            start: 'top 80%',
+            toggleActions: 'play none none none'
+        },
+        y: 50,
+        opacity: 0,
+        duration: 1,
+        ease: 'power2.out'
+    });
+    
+    // Grandma 3D entrance animation
+    gsap.from('.grandma-3d', {
+        duration: 1.5,
+        x: -200,
+        opacity: 0,
+        rotationY: -90,
+        ease: 'back.out(1.5)',
+        delay: 1.2
+    });
+    
+    // Grandma eyes follow cursor
+    document.addEventListener('mousemove', (e) => {
+        const eyeballs = document.querySelectorAll('.eyeball');
+        eyeballs.forEach(eyeball => {
+            const eye = eyeball.parentElement;
+            const eyeRect = eye.getBoundingClientRect();
+            const eyeX = eyeRect.left + eyeRect.width / 2;
+            const eyeY = eyeRect.top + eyeRect.height / 2;
+            
+            const angle = Math.atan2(e.clientY - eyeY, e.clientX - eyeX);
+            const distance = Math.min(3, Math.hypot(e.clientX - eyeX, e.clientY - eyeY) / 100);
+            
+            const moveX = Math.cos(angle) * distance;
+            const moveY = Math.sin(angle) * distance;
+            
+            gsap.to(eyeball, {
+                x: moveX,
+                y: moveY,
+                duration: 0.3,
+                ease: 'power2.out'
+            });
+        });
+    });
+    
+    // Rolling pin animation
+    gsap.to('.rolling-pin', {
+        rotateZ: -55,
+        duration: 1,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut'
+    });
+    
+    // Cookie tray gentle bobbing
+    gsap.to('.cookie-tray', {
+        y: -5,
+        duration: 2,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut'
+    });
+    
+    // Sparkles around grandma
+    gsap.utils.toArray('.grandma-sparkle').forEach((sparkle, i) => {
+        gsap.to(sparkle, {
+            y: -10,
+            scale: 1.2,
+            opacity: 1,
+            duration: 1.5,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+            delay: i * 0.5
+        });
+    });
+    
+    // Interactive: Grandma waves when you hover
+    const grandma = document.querySelector('.grandma-3d');
+    if (grandma) {
+        grandma.addEventListener('mouseenter', () => {
+            gsap.to('.arm-right', {
+                rotateZ: 40,
+                duration: 0.3,
+                repeat: 3,
+                yoyo: true,
+                ease: 'power2.inOut'
+            });
+            
+            gsap.to('.mouth', {
+                width: 40,
+                duration: 0.3,
+                repeat: 1,
+                yoyo: true,
+                ease: 'power2.out'
+            });
+        });
+    }
+}
+</script>
+{% endblock %}
